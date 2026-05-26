@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的線上聯絡簿</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; padding: 20px; }
+.container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+h1 { color: #2c3e50; text-align: center; }
+.date-box { text-align: center; font-weight: bold; color: #7f8c8d; margin-bottom: 20px; }
+li { padding: 10px; border-bottom: 1px solid #eee; list-style: none; color: #34495e; }
+    </style>
+</head>
+<body>
+    <script>
+        
+const myApiUrl = 'https://api.sheety.co/a5e48151b3f2aeeb05e7b045f8ece573/班級聯絡簿/工作表1';
+
+fetch(myApiUrl)
+  .then(response => response.json())
+  .then(data => {
+    const list = document.getElementById('content-list');
+    const dateBox = document.getElementById('date');
+    
+    // 假設我們抓取最後一筆資料（最新的）
+    const lastEntry = data.sheet1[data.sheet1.length - 1];
+    
+    dateBox.innerText = "日期：" + lastEntry.日期;
+    list.innerHTML = `<li>${lastEntry.事項內容}</li><li>${lastEntry.備註}</li>`;
+  });
+    </script>
+</body>
+</html>
